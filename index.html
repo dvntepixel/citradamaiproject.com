@@ -1,0 +1,1748 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Citra Damai — Construction Insurance</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy:    #143052;
+    --navy2:   #112236;
+    --navy3:   #1a3050;
+    --white:   #ffffff;
+    --offwhite:#f4f6f9;
+    --red:     #DE1414;
+    --text:    #143052;
+    --muted:   #6b7a8d;
+    --border:  rgba(13,27,42,0.10);
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--offwhite); color: var(--text); font-family: 'DM Sans', sans-serif; overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 64px; padding: 0 24px;
+    background: #E9EAF0;
+    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(0,0,0,0.08);
+    gap: 16px;
+  }
+  .nav-logo { display: flex; align-items: center; height: 100%; text-decoration: none; flex-shrink: 0; }
+  .nav-logo img { height: 44px; width: auto; display: block; object-fit: contain; }
+
+  .nav-links {
+    display: flex; align-items: center; gap: 2px;
+    flex: 1; justify-content: center;
+    position: relative;
+  }
+
+  .nav-pill {
+    position: absolute;
+    top: 50%; transform: translateY(-50%);
+    height: 30px;
+    background: rgba(233,69,96,0.10);
+    border-radius: 2px;
+    pointer-events: none;
+    transition: left 0.38s cubic-bezier(0.65,0,0.35,1),
+                width 0.38s cubic-bezier(0.65,0,0.35,1),
+                opacity 0.2s ease;
+    opacity: 0;
+    z-index: 0;
+  }
+
+  .nav-link {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px; letter-spacing: 1.5px; font-weight: 700;
+    color: var(--navy);
+    text-decoration: none;
+    padding: 8px 14px;
+    border-radius: 2px;
+    position: relative;
+    z-index: 1;
+    transition: color 0.22s ease;
+    white-space: nowrap;
+    overflow: hidden;
+  }
+
+  .nav-link .link-text {
+    display: inline-block;
+    position: relative;
+  }
+  .nav-link .link-text::before {
+    content: attr(data-text);
+    position: absolute;
+    inset: 0;
+    color: var(--red);
+    clip-path: inset(0 100% 0 0);
+    transition: clip-path 0.32s cubic-bezier(0.76,0,0.24,1);
+  }
+  .nav-link:hover .link-text::before,
+  .nav-link.active .link-text::before { clip-path: inset(0 0% 0 0); }
+
+  .nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: 3px; left: 14px; right: 14px;
+    height: 1.5px;
+    background: var(--red);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.32s cubic-bezier(0.76,0,0.24,1);
+    border-radius: 1px;
+  }
+  .nav-link:hover::after,
+  .nav-link.active::after { transform: scaleX(1); }
+
+  @media (max-width: 700px) { .nav-links { display: none; } }
+
+  .nav-cta { background: var(--red); color: var(--white); font-family: 'Space Mono', monospace; font-size: 11px; letter-spacing: 1px; font-weight: 700; padding: 10px 18px; border: none; border-radius: 2px; cursor: pointer; text-decoration: none; white-space: nowrap; flex-shrink: 0; transition: opacity 0.2s; }
+  .nav-cta:hover { opacity: 0.85; }
+
+  .hero { min-height: 100svh; display: grid; place-items: center; padding: 100px 24px 60px; background: var(--navy); position: relative; overflow: hidden; }
+  .hero-grid-bg { position: absolute; inset: 0; background-image: linear-gradient(rgba(233,69,96,0.08) 1px, transparent 1px), linear-gradient(90deg, rgba(233,69,96,0.08) 1px, transparent 1px); background-size: 48px 48px; mask-image: radial-gradient(ellipse at center, black 30%, transparent 80%); }
+  .hero::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 5px; background: linear-gradient(90deg, var(--red), #f06b83, var(--red)); }
+  .hero-inner { position: relative; z-index: 2; text-align: center; max-width: 700px; width: 100%; }
+  .hero-tag { display: inline-block; font-family: 'Space Mono', monospace; font-size: 10px; letter-spacing: 3px; color: var(--red); border: 1px solid rgba(233,69,96,0.4); padding: 6px 14px; border-radius: 2px; margin-bottom: 28px; animation: fadeUp 0.6s ease both; }
+  .hero-title { font-family: 'Bebas Neue', sans-serif; font-size: clamp(64px, 16vw, 130px); line-height: 0.9; letter-spacing: 2px; color: var(--white); margin-bottom: 28px; animation: fadeUp 0.6s 0.1s ease both; }
+  .hero-title em { font-style: normal; color: var(--red); display: block; }
+  .hero-sub { font-size: clamp(14px, 3.5vw, 17px); color: rgba(255,255,255,0.5); font-weight: 300; line-height: 1.7; max-width: 480px; margin: 0 auto 40px; animation: fadeUp 0.6s 0.2s ease both; }
+  .hero-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; animation: fadeUp 0.6s 0.3s ease both; }
+  .btn-primary { background: var(--red); color: var(--white); font-family: 'Space Mono', monospace; font-size: 12px; letter-spacing: 1.5px; font-weight: 700; padding: 16px 32px; border: none; border-radius: 2px; cursor: pointer; text-decoration: none; display: inline-block; transition: transform 0.2s, opacity 0.2s; }
+  .btn-primary:hover { transform: translateY(-2px); opacity: 0.9; }
+  .btn-ghost { background: transparent; color: var(--white); font-family: 'Space Mono', monospace; font-size: 12px; letter-spacing: 1.5px; padding: 15px 32px; border: 1px solid rgba(255,255,255,0.25); border-radius: 2px; cursor: pointer; text-decoration: none; display: inline-block; transition: border-color 0.2s, transform 0.2s; }
+  .btn-ghost:hover { border-color: var(--white); transform: translateY(-2px); }
+  .canvas-wrap { width: 100%; max-width: 380px; margin: 44px auto 0; animation: fadeUp 0.8s 0.4s ease both; }
+  canvas#scene { width: 100%; height: auto; display: block; border-radius: 4px; }
+
+  /* ── PARTNERS STRIP ── */
+  .partners-strip {
+    background: var(--offwhite);
+    padding: 32px 0;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .partners-row {
+    overflow: hidden;
+    margin-bottom: 16px;
+    width: 100%;
+  }
+
+  .partners-inner {
+    width: 100%;
+    max-width: 860px;
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, black 8%, black 92%, transparent 100%);
+    mask-image: linear-gradient(90deg, transparent 0%, black 8%, black 92%, transparent 100%);
+  }
+  .partners-row {
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, black 8%, black 92%, transparent 100%);
+    mask-image: linear-gradient(90deg, transparent 0%, black 8%, black 92%, transparent 100%);
+    margin-bottom: 16px;
+  }
+  .partners-row:last-child { margin-bottom: 0; }
+  .partners-track {
+    display: flex;
+    align-items: center;
+    gap: 96px;
+    width: max-content;
+  }
+  .partners-row--top    .partners-track { animation: marquee-fwd 28s linear infinite; }
+  .partners-row--bottom .partners-track { animation: marquee-rev 32s linear infinite; }
+  .partners-row:hover .partners-track { animation-play-state: paused; }
+  .partner-logo {	
+    flex-shrink: 0;
+    height: 36px;
+    display: flex;
+    align-items: center;
+  }
+  .partner-logo img {
+    height: 100%; width: auto; max-width: 130px;
+    object-fit: contain;
+    filter: grayscale(1) opacity(0.45);
+    transition: filter 0.3s;
+  }
+  .partner-logo img:hover { filter: grayscale(0) opacity(1); }
+  .partner-logo .logo-fallback {
+    display: none;
+    height: 36px; padding: 0 20px;
+    background: rgba(13,27,42,0.06);
+    border: 1px solid rgba(13,27,42,0.12);
+    border-radius: 4px;
+    align-items: center; justify-content: center;
+    font-family: 'Space Mono', monospace;
+    font-size: 11px; letter-spacing: 1px;
+    color: var(--muted); white-space: nowrap;
+  }
+  @keyframes marquee-fwd {
+    0%   { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+  @keyframes marquee-rev {
+    0%   { transform: translateX(-50%); }
+    100% { transform: translateX(0); }
+  }
+  @media (max-width: 480px) {
+    .partners-track { gap: 32px; }
+    .partner-logo { height: 28px; }
+  }
+
+  /* ══════════════════════════════════════════
+     AD CAROUSEL
+  ══════════════════════════════════════════ */
+  .ad-carousel-section {
+    background: var(--navy2);
+    padding: 0;
+    position: relative;
+    overflow: hidden;
+    border-top: 3px solid var(--red);
+    border-bottom: 3px solid var(--red);
+  }
+
+  /* Subtle grid texture behind everything */
+  .ad-carousel-section::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(233,69,96,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(233,69,96,0.04) 1px, transparent 1px);
+    background-size: 32px 32px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .ad-carousel-viewport {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    /* Fixed height on desktop, fluid on mobile */
+    height: 220px;
+    z-index: 1;
+  }
+
+  @media (max-width: 767px) {
+    .ad-carousel-viewport {
+      height: auto;
+      min-height: 140px;
+    }
+  }
+
+  .ad-carousel-track {
+    display: flex;
+    width: 300%;          /* 3 slides × 100% */
+    height: 100%;
+    transition: transform 0.72s cubic-bezier(0.76, 0, 0.24, 1);
+    will-change: transform;
+  }
+
+  /* Each slide */
+  .ad-slide {
+    width: calc(100% / 3);
+    height: 100%;
+    flex-shrink: 0;
+    position: relative;
+    display: block;
+    text-decoration: none;
+    cursor: pointer;
+    overflow: hidden;
+    outline: none;
+  }
+
+  /* Background image layer */
+  .ad-slide-bg {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    /* Fallback gradient when no image set */
+    background-color: var(--navy3);
+    transition: transform 0.8s cubic-bezier(0.76, 0, 0.24, 1);
+  }
+  .ad-slide:hover .ad-slide-bg {
+    transform: scale(1.035);
+  }
+
+  /* Dark overlay so content is always readable */
+  .ad-slide-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      105deg,
+      rgba(13,27,42,0.88) 0%,
+      rgba(13,27,42,0.52) 55%,
+      rgba(13,27,42,0.18) 100%
+    );
+  }
+
+  /* Left accent bar that draws on hover */
+  .ad-slide::after {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 4px;
+    background: var(--red);
+    transform: scaleY(0);
+    transform-origin: bottom;
+    transition: transform 0.38s cubic-bezier(0.76, 0, 0.24, 1);
+    z-index: 3;
+  }
+  .ad-slide:hover::after,
+  .ad-slide.is-active::after {
+    transform: scaleY(1);
+  }
+
+  /* Slide content */
+  .ad-slide-content {
+    position: relative;
+    z-index: 2;
+    padding: 28px 36px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  @media (max-width: 767px) {
+    .ad-slide-content {
+      padding: 20px 20px;
+      gap: 6px;
+    }
+  }
+
+  .ad-slide-tag {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 3px;
+    color: var(--red);
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .ad-slide-tag::before {
+    content: '';
+    display: inline-block;
+    width: 20px;
+    height: 1.5px;
+    background: var(--red);
+  }
+
+  .ad-slide-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(26px, 4.5vw, 52px);
+    letter-spacing: 2px;
+    color: var(--white);
+    line-height: 0.95;
+  }
+
+  .ad-slide-desc {
+    font-size: clamp(11px, 2vw, 13px);
+    color: rgba(255,255,255,0.55);
+    line-height: 1.6;
+    max-width: 380px;
+    font-weight: 300;
+  }
+
+  .ad-slide-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 6px;
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    font-weight: 700;
+    color: var(--white);
+    opacity: 0.7;
+    transition: opacity 0.2s, gap 0.2s;
+  }
+  .ad-slide:hover .ad-slide-cta {
+    opacity: 1;
+    gap: 12px;
+  }
+  .ad-slide-cta svg {
+    width: 14px; height: 14px;
+    stroke: var(--red);
+    flex-shrink: 0;
+    transition: transform 0.2s;
+  }
+  .ad-slide:hover .ad-slide-cta svg {
+    transform: translateX(3px);
+  }
+
+  /* ── Placeholder badge (remove when real images are used) ── */
+  .ad-slide-placeholder {
+    position: absolute;
+    top: 10px; right: 12px;
+    z-index: 4;
+    font-family: 'Space Mono', monospace;
+    font-size: 8px;
+    letter-spacing: 1.5px;
+    color: rgba(255,255,255,0.3);
+    background: rgba(13,27,42,0.6);
+    border: 1px dashed rgba(255,255,255,0.18);
+    padding: 3px 7px;
+    border-radius: 2px;
+    pointer-events: none;
+  }
+
+  /* ── CONTROLS ROW ── */
+  .ad-carousel-controls {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    padding: 14px 24px 16px;
+    background: rgba(10,20,34,0.55);
+    border-top: 1px solid rgba(255,255,255,0.06);
+  }
+
+  /* Prev / Next arrows */
+  .ad-arrow {
+    width: 32px; height: 32px;
+    display: flex; align-items: center; justify-content: center;
+    background: transparent;
+    border: 1.5px solid rgba(255,255,255,0.18);
+    border-radius: 2px;
+    cursor: pointer;
+    color: rgba(255,255,255,0.55);
+    transition: border-color 0.2s, color 0.2s, background 0.2s;
+    flex-shrink: 0;
+    padding: 0;
+  }
+  .ad-arrow:hover {
+    border-color: var(--red);
+    color: var(--white);
+    background: rgba(222,20,20,0.12);
+  }
+  .ad-arrow svg { width: 14px; height: 14px; stroke: currentColor; fill: none; }
+
+  /* Dot + progress indicators */
+  .ad-dots {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .ad-dot {
+    position: relative;
+    width: 36px; height: 3px;
+    background: rgba(255,255,255,0.15);
+    border-radius: 2px;
+    cursor: pointer;
+    overflow: hidden;
+    transition: background 0.2s;
+    border: none;
+    padding: 0;
+  }
+  .ad-dot:hover { background: rgba(255,255,255,0.28); }
+
+  /* Progress fill */
+  .ad-dot-fill {
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 0%;
+    background: var(--red);
+    border-radius: 2px;
+    transition: width 0.1s linear;
+  }
+
+  /* Active dot */
+  .ad-dot.is-active { background: rgba(222,20,20,0.2); }
+
+  /* Slide counter */
+  .ad-counter {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: rgba(255,255,255,0.25);
+    min-width: 42px;
+    text-align: right;
+    user-select: none;
+  }
+
+  /* ── MOBILE TWEAKS ── */
+  @media (max-width: 480px) {
+    .ad-slide-title { font-size: 24px; }
+    .ad-slide-desc  { display: none; } /* hide desc on very small screens to keep it clean */
+    .ad-slide-cta   { font-size: 9px; }
+    .ad-dot         { width: 24px; }
+    .ad-carousel-controls { gap: 12px; padding: 10px 16px 12px; }
+  }
+
+  /* ── ACCESSIBILITY: respect reduced motion ── */
+  @media (prefers-reduced-motion: reduce) {
+    .ad-carousel-track { transition: none; }
+    .ad-slide-bg { transition: none; }
+    .ad-dot-fill { transition: none; }
+  }
+  /* ══ END AD CAROUSEL ══ */
+
+  section { padding: 80px 24px; }
+  section.light { background: var(--white); }
+  section.offwhite { background: var(--offwhite); }
+  section.navy { background: var(--navy); }
+  .section-tag { font-family: 'Space Mono', monospace; font-size: 10px; letter-spacing: 3px; margin-bottom: 16px; display: block; }
+  .navy .section-tag { color: var(--red); }
+  .light .section-tag, .offwhite .section-tag { color: var(--navy3); }
+  .section-title { font-family: 'Bebas Neue', sans-serif; font-size: clamp(40px, 10vw, 72px); line-height: 0.95; margin-bottom: 24px; }
+  .navy .section-title { color: var(--white); }
+  .light .section-title, .offwhite .section-title { color: var(--navy); }
+  .section-body { font-size: clamp(13px, 3.5vw, 16px); line-height: 1.75; max-width: 560px; }
+  .navy .section-body { color: rgba(255,255,255,0.5); }
+  .light .section-body, .offwhite .section-body { color: var(--muted); }
+
+  /* ── CARDS ── */
+  .cards { display: grid; grid-template-columns: 1fr; gap: 3px; margin-top: 48px; }
+  @media (min-width: 540px) { .cards { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 900px) { .cards { grid-template-columns: repeat(3, 1fr); } }
+
+  .card {
+    position: relative;
+    overflow: hidden;
+    border-radius: 3px;
+    min-height: 300px;
+    cursor: default;
+    border: 1px solid var(--border);
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+  }
+  .card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 48px rgba(233,69,96,0.18);
+  }
+
+  .card-bg {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    background-color: #1a3050;
+    transition: transform 0.6s ease;
+  }
+  .card:hover .card-bg { transform: scale(1.07); }
+
+  .card-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to top,
+      rgba(13,27,42,0.97) 0%,
+      rgba(13,27,42,0.72) 25%,
+      rgba(13,27,42,0.28) 70%
+    );
+    transition: background 0.4s ease;
+  }
+  .card:hover .card-overlay {
+    background: linear-gradient(
+      to top,
+      rgba(13,27,42,0.98) 0%,
+      rgba(13,27,42,0.82) 0%,
+      rgba(13,27,42,0.48) 0%,
+    );
+  }
+
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--red);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s ease;
+    z-index: 3;
+  }
+  .card:hover::before { transform: scaleX(1); }
+
+  .card-content {
+    position: relative;
+    z-index: 2;
+    padding: 28px 24px;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-height: 300px;
+  }
+
+  .card-icon {
+    width: 44px;
+    height: 44px;
+    margin-bottom: auto;
+    padding-bottom: 60px;
+  }
+  .card-icon svg { width: 100%; height: 100%; }
+
+  .card-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    letter-spacing: 1.5px;
+    color: var(--white);
+    margin-bottom: 8px;
+  }
+  .card-desc {
+    font-size: 12.5px;
+    color: rgba(255,255,255,0.55);
+    line-height: 1.7;
+  }
+
+  .card-img-label {
+    position: absolute;
+    top: 12px; right: 12px;
+    z-index: 4;
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    color: rgba(255,255,255,0.35);
+    background: rgba(13,27,42,0.55);
+    border: 1px dashed rgba(255,255,255,0.2);
+    padding: 4px 8px;
+    border-radius: 2px;
+    pointer-events: none;
+  }
+
+  .scene-section { padding: 60px 24px; display: flex; flex-direction: column; align-items: center; gap: 48px; overflow: hidden; }
+  @media (min-width: 768px) { .scene-section { flex-direction: row; justify-content: center; } .scene-section .scene-text { max-width: 380px; } }
+  .building-canvas-wrap { width: 100%; max-width: 520px; flex-shrink: 0; cursor: pointer; position: relative; }
+  canvas#building { width: 100%; height: auto; display: block; border-radius: 8px; }
+  .building-canvas-wrap .pump-ring { position: absolute; inset: 0; border-radius: 8px; pointer-events: none; box-shadow: 0 0 0 0px rgba(233,69,96,0.5); animation: none; }
+  .building-canvas-wrap.pumping .pump-ring { animation: pumpRipple 0.5s ease-out forwards; }
+  @keyframes pumpRipple { 0% { box-shadow: 0 0 0 0px rgba(233,69,96,0.5); } 100% { box-shadow: 0 0 0 24px rgba(233,69,96,0); } }
+  .process { display: flex; flex-direction: column; gap: 0; margin-top: 48px; }
+  .step { display: flex; gap: 20px; padding: 28px 0; border-bottom: 1px solid var(--border); }
+  .step-num { font-family: 'Bebas Neue', sans-serif; font-size: 52px; color: rgba(233,69,96,0.15); line-height: 1; min-width: 52px; transition: color 0.3s; }
+  .step:hover .step-num { color: var(--red); }
+  .step-title { font-family: 'Bebas Neue', sans-serif; font-size: 22px; letter-spacing: 1px; color: var(--navy); margin-bottom: 6px; }
+  .step-desc { font-size: 13px; color: var(--muted); line-height: 1.65; }
+  .testimonial-wrap { background: var(--navy); padding: 60px 28px; text-align: center; position: relative; overflow: hidden; }
+  .testimonial-wrap::before { content: '"'; position: absolute; font-family: 'Bebas Neue', sans-serif; font-size: 300px; color: rgba(255,255,255,0.03); top: -60px; left: -20px; line-height: 1; pointer-events: none; }
+  .testimonial-wrap::after { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: var(--red); }
+  .testimonial-text { font-size: clamp(18px, 5vw, 26px); font-weight: 300; line-height: 1.5; color: var(--white); max-width: 560px; margin: 0 auto 24px; position: relative; z-index: 1; }
+  .testimonial-author { font-family: 'Space Mono', monospace; font-size: 11px; letter-spacing: 2px; color: rgba(255,255,255,0.35); position: relative; z-index: 1; }
+  .cta-section {
+    padding: 100px 24px;
+    text-align: left;
+    background: var(--navy);
+    position: relative;
+    overflow: hidden;
+  }
+  .cta-section .cta-bg {
+    position: absolute;
+    inset: 0;
+    background-image: url('img_construction/ctawallpaper1.jpg');
+    background-size: cover;
+    background-position: center;
+    opacity: 0.58;
+  }
+  .cta-section .cta-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to right,
+      rgba(13,27,42,0.92) 0%,
+      rgba(13,27,42,0.60) 44%,
+      rgba(13,27,42,0.30) 85%
+    );
+  }
+  .cta-section .cta-inner {
+    position: relative;
+    z-index: 2;
+    max-width: 960px;
+    margin: 0 auto;
+  }
+  .cta-section .section-title { color: var(--white); margin-bottom: 16px; }
+  .cta-section .section-body { margin: 0 0 40px; text-align: left; color: rgba(255,255,255,0.55); }
+  .form-input { background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.15); color: var(--white); font-family: 'DM Sans', sans-serif; font-size: 14px; padding: 16px 18px; border-radius: 2px; outline: none; width: 100%; transition: border-color 0.2s, background 0.2s; }
+  .form-input:focus { border-color: var(--red); background: rgba(255,255,255,0.11); }
+  .form-input::placeholder { color: rgba(255,255,255,0.35); }
+  .form-input option { background: var(--navy); color: var(--white); }
+  footer { background: var(--navy); padding: 48px 24px; border-top: 4px solid var(--red); }
+  .footer-top { display: flex; flex-direction: column; gap: 32px; margin-bottom: 40px; }
+  @media (min-width: 640px) { .footer-top { flex-direction: row; justify-content: space-between; align-items: flex-start; } }
+  .footer-logo { font-family: 'Bebas Neue', sans-serif; font-size: 28px; letter-spacing: 4px; color: var(--white); }
+  .footer-logo span { color: var(--red); }
+  .footer-links { display: flex; flex-direction: column; gap: 10px; }
+  .footer-links a { font-family: 'Space Mono', monospace; font-size: 11px; letter-spacing: 1px; color: rgba(255,255,255,0.35); text-decoration: none; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--white); }
+  .footer-bottom { border-top: 1px solid rgba(255,255,255,0.07); padding-top: 24px; display: flex; flex-direction: column; gap: 8px; }
+  @media (min-width: 640px) { .footer-bottom { flex-direction: row; justify-content: space-between; align-items: center; } }
+  .footer-copy { font-family: 'Space Mono', monospace; font-size: 10px; color: rgba(255,255,255,0.25); letter-spacing: 1px; }
+  @keyframes fadeUp { from { opacity:0; transform:translateY(24px); } to { opacity:1; transform:translateY(0); } }
+  .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .reveal.visible { opacity: 1; transform: none; }
+  .scroll-hint { position: absolute; bottom: 28px; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 8px; animation: bounceY 2s infinite; }
+  .scroll-hint span { font-family: 'Space Mono', monospace; font-size: 9px; letter-spacing: 2px; color: rgba(255,255,255,0.3); }
+  .scroll-hint svg { width: 18px; color: var(--red); }
+  @keyframes bounceY { 0%, 100% { transform: translateX(-50%) translateY(0); } 50% { transform: translateX(-50%) translateY(8px); } }
+  @media (max-width: 380px) { .hero-title { font-size: 58px; } .btn-primary, .btn-ghost { padding: 14px 22px; font-size: 11px; } }
+
+  /* ── BACK TO TOP ── */
+  #backToTop {
+    position: fixed; bottom: 28px; left: 28px; z-index: 200;
+    width: 44px; height: 44px;
+    background: var(--navy);
+    border: 1.5px solid rgba(233,69,96,0.4);
+    border-radius: 2px;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+    opacity: 0; transform: translateY(16px);
+    transition: opacity 0.3s ease, transform 0.3s ease, background 0.2s, border-color 0.2s;
+    pointer-events: none;
+  }
+  #backToTop.visible { opacity: 1; transform: translateY(0); pointer-events: auto; }
+  #backToTop:hover { background: var(--red); border-color: var(--red); }
+  #backToTop svg.arrow { width: 18px; height: 18px; color: var(--red); transition: color 0.2s, transform 0.3s ease; }
+  #backToTop:hover svg.arrow { color: var(--white); transform: translateY(-2px); }
+  .progress-ring { position: absolute; inset: -6px; width: calc(100% + 12px); height: calc(100% + 12px); pointer-events: none; overflow: visible; }
+  .progress-ring circle { fill: none; stroke: var(--red); stroke-width: 2; stroke-linecap: round; transform-origin: 50% 50%; transform: rotate(-90deg); transition: stroke-dashoffset 0.15s linear; }
+
+  /* ── STEP HOVER / PRESS-HOLD ── */
+  .process { display: flex; flex-direction: column; gap: 0; margin-top: 48px; }
+  .step {
+    display: flex; gap: 20px; padding: 28px 24px;
+    border-bottom: 1px solid var(--border);
+    border-radius: 3px;
+    position: relative; overflow: hidden;
+    cursor: default;
+    -webkit-user-select: none; user-select: none;
+  }
+  .step::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: var(--red);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.38s cubic-bezier(0.76,0,0.24,1);
+    z-index: 0;
+  }
+  @media (hover: hover) {
+    .step:hover::before { transform: scaleX(1); }
+    .step:hover .step-num   { color: rgba(255,255,255,0.22); }
+    .step:hover .step-title { color: var(--white); }
+    .step:hover .step-desc  { color: rgba(255,255,255,0.72); }
+  }
+  .step.held::before { transform: scaleX(1); transition: transform 0.55s cubic-bezier(0.76,0,0.24,1); }
+  .step.held .step-num   { color: rgba(255,255,255,0.22); }
+  .step.held .step-title { color: var(--white); }
+  .step.held .step-desc  { color: rgba(255,255,255,0.72); }
+  .step-num  { font-family:'Bebas Neue',sans-serif; font-size:52px; color:rgba(233,69,96,0.15); line-height:1; min-width:52px; position:relative; z-index:1; transition:color 0.35s ease; }
+  .step-content { position: relative; z-index: 1; }
+  .step-title { font-family:'Bebas Neue',sans-serif; font-size:22px; letter-spacing:1px; color:var(--navy); margin-bottom:6px; transition:color 0.35s ease; }
+  .step-desc  { font-size:13px; color:var(--muted); line-height:1.65; transition:color 0.35s ease; }
+  .step-hold-bar { position:absolute; bottom:0; left:0; height:2.5px; background:rgba(255,255,255,0.55); width:0%; z-index:2; border-radius:0 2px 2px 0; }
+</style>
+</head>
+<body>
+
+<!-- ── BACK TO TOP ── -->
+<button id="backToTop" aria-label="Back to top">
+  <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 19V5M5 12l7-7 7 7"/>
+  </svg>
+  <svg class="progress-ring" viewBox="0 0 54 54">
+    <circle id="progressCircle" cx="27" cy="27" r="24"/>
+  </svg>
+</button>
+
+<nav>
+  <a href="https://citradamai.com/" class="nav-logo">
+    <img src="img_construction/companylogo2.png" alt="Citra Damai" style="width: 200px; height: 170px;">
+  </a>
+
+  <div class="nav-links" id="navLinks">
+    <div class="nav-pill" id="navPill"></div>
+    <a href="#coverage"     class="nav-link"><span class="link-text" data-text="COVERAGE">COVERAGE</span></a>
+    <a href="#how-it-works" class="nav-link"><span class="link-text" data-text="HOW IT WORKS">HOW IT WORKS</span></a>
+    <a href="#about"        class="nav-link"><span class="link-text" data-text="ABOUT">ABOUT</span></a>
+    <a href="#quote"        class="nav-link"><span class="link-text" data-text="CONTACT">CONTACT</span></a>
+  </div>
+
+  <a href="#quote" class="nav-cta">GET QUOTE</a>
+</nav>
+
+<section class="hero">
+  <div class="hero-grid-bg"></div>
+  <div class="hero-inner">
+    <div class="hero-tag">CONSTRUCTION INSURANCE</div>
+    <h1 class="hero-title">BUILD<em>PROTECT</em>STAY SAFE.</h1>
+    <p class="hero-sub">Comprehensive coverage engineered for the demands of modern construction. From ground-break to handover — we've got every risk covered.</p>
+    <div class="hero-actions">
+      <a href="#quote" class="btn-primary">GET A QUOTE</a>
+      <a href="#coverage" class="btn-ghost">EXPLORE COVERAGE</a>
+    </div>
+    <div class="canvas-wrap"><canvas id="scene" width="760" height="340"></canvas></div>
+  </div>
+  <div class="scroll-hint">
+    <span>SCROLL</span>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+  </div>
+</section>
+
+<!-- ── PARTNERS STRIP ── -->
+<div class="partners-strip">
+  <div class="partners-label">PARTNER WITH:</div>
+  <div class="partners-inner">
+    <div class="partners-row partners-row--top">
+      <div class="partners-track">
+        <div class="partner-logo"><img src="img_construction/zurichlogo.PNG" alt="PARTNER 1" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><span class="logo-fallback">PARTNER 1</span></div>
+        <div class="partner-logo"><img src="img_construction/etiqalogo.png" alt="PARTNER 2" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><span class="logo-fallback">PARTNER 2</span></div>
+        <div class="partner-logo"><img src="img_construction/kurnialogo.png" alt="PARTNER 3" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><span class="logo-fallback">PARTNER 3</span></div>
+        <div class="partner-logo"><img src="img_construction/allianzlogo.png" alt="PARTNER 4" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><span class="logo-fallback">PARTNER 4</span></div>
+        <div class="partner-logo"><img src="img_construction/zurichlogo.PNG" alt="PARTNER 1" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><span class="logo-fallback">PARTNER 1</span></div>
+        <div class="partner-logo"><img src="img_construction/etiqalogo.png" alt="PARTNER 2" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><span class="logo-fallback">PARTNER 2</span></div>
+        <div class="partner-logo"><img src="img_construction/kurnialogo.png" alt="PARTNER 3" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><span class="logo-fallback">PARTNER 3</span></div>
+        <div class="partner-logo"><img src="img_construction/allianzlogo.png" alt="PARTNER 4" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><span class="logo-fallback">PARTNER 4</span></div>
+      </div>
+    </div>
+    <div class="partners-row partners-row--bottom">
+      <div class="partners-track">
+        <div class="partner-logo"><img src="img_construction/myeglogo.png" alt="PARTNER 5" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><span class="logo-fallback">PARTNER 5</span></div>
+        <div class="partner-logo"><img src="img_construction/takafullogo.png" alt="PARTNER 6" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><span class="logo-fallback">PARTNER 6</span></div>
+        <div class="partner-logo"><img src="img_construction/generalilogo.png" alt="PARTNER 7" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><span class="logo-fallback">PARTNER 7</span></div>
+        <div class="partner-logo"><img src="img_construction/myeglogo.png" alt="PARTNER 5" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><span class="logo-fallback">PARTNER 5</span></div>
+        <div class="partner-logo"><img src="img_construction/takafullogo.png" alt="PARTNER 6" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><span class="logo-fallback">PARTNER 6</span></div>
+        <div class="partner-logo"><img src="img_construction/generalilogo.png" alt="PARTNER 7" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><span class="logo-fallback">PARTNER 7</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- ── END PARTNERS STRIP ── -->
+
+
+<!-- ══════════════════════════════════════════
+     AD CAROUSEL — between partners & coverage
+     To customise: edit the href, background-image,
+     data-tag, data-title, data-desc, and data-cta
+     on each .ad-slide below.
+════════════════════════════════════════════ -->
+<div class="ad-carousel-section" aria-label="Featured advertisements">
+
+  <div class="ad-carousel-viewport" id="adViewport">
+    <div class="ad-carousel-track" id="adTrack" role="list">
+
+      <!-- ── SLIDE 1 ── -->
+      <a class="ad-slide"
+         href="YOUR_LINK_1_HERE"
+         target="_blank" rel="noopener"
+         aria-label="Advertisement 1"
+         role="listitem"
+         id="adSlide0">
+        <!-- Set your image: style="background-image: url('img_construction/YOUR_AD_IMAGE_1.jpg');" -->
+        <div class="ad-slide-bg" style="background-image: url('');"></div>
+        <div class="ad-slide-overlay"></div>
+        <div class="ad-slide-content">
+          <div class="ad-slide-tag">FEATURED PARTNER</div>
+          <div class="ad-slide-title">AD BANNER TITLE ONE</div>
+          <div class="ad-slide-desc">Your advertisement description goes here. Replace this text and set a background image above.</div>
+          <div class="ad-slide-cta">
+            LEARN MORE
+            <svg viewBox="0 0 24 24" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </div>
+        </div>
+        <div class="ad-slide-placeholder">ADD IMAGE</div>
+      </a>
+
+      <!-- ── SLIDE 2 ── -->
+      <a class="ad-slide"
+         href="YOUR_LINK_2_HERE"
+         target="_blank" rel="noopener"
+         aria-label="Advertisement 2"
+         role="listitem"
+         id="adSlide1">
+        <div class="ad-slide-bg" style="background-image: url('');"></div>
+        <div class="ad-slide-overlay"></div>
+        <div class="ad-slide-content">
+          <div class="ad-slide-tag">SPONSORED</div>
+          <div class="ad-slide-title">AD BANNER TITLE TWO</div>
+          <div class="ad-slide-desc">Your advertisement description goes here. Replace this text and set a background image above.</div>
+          <div class="ad-slide-cta">
+            FIND OUT MORE
+            <svg viewBox="0 0 24 24" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </div>
+        </div>
+        <div class="ad-slide-placeholder">ADD IMAGE</div>
+      </a>
+
+      <!-- ── SLIDE 3 ── -->
+      <a class="ad-slide"
+         href="YOUR_LINK_3_HERE"
+         target="_blank" rel="noopener"
+         aria-label="Advertisement 3"
+         role="listitem"
+         id="adSlide2">
+        <div class="ad-slide-bg" style="background-image: url('');"></div>
+        <div class="ad-slide-overlay"></div>
+        <div class="ad-slide-content">
+          <div class="ad-slide-tag">PARTNER OFFER</div>
+          <div class="ad-slide-title">AD BANNER TITLE THREE</div>
+          <div class="ad-slide-desc">Your advertisement description goes here. Replace this text and set a background image above.</div>
+          <div class="ad-slide-cta">
+            EXPLORE NOW
+            <svg viewBox="0 0 24 24" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </div>
+        </div>
+        <div class="ad-slide-placeholder">ADD IMAGE</div>
+      </a>
+
+    </div><!-- /track -->
+  </div><!-- /viewport -->
+
+  <!-- Controls: prev · dots · counter · next -->
+  <div class="ad-carousel-controls" aria-label="Carousel navigation">
+
+    <button class="ad-arrow" id="adPrev" aria-label="Previous slide">
+      <svg viewBox="0 0 24 24" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
+    </button>
+
+    <div class="ad-dots" role="tablist" aria-label="Slide indicators">
+      <button class="ad-dot is-active" data-index="0" role="tab" aria-label="Slide 1" aria-selected="true">
+        <div class="ad-dot-fill"></div>
+      </button>
+      <button class="ad-dot" data-index="1" role="tab" aria-label="Slide 2" aria-selected="false">
+        <div class="ad-dot-fill"></div>
+      </button>
+      <button class="ad-dot" data-index="2" role="tab" aria-label="Slide 3" aria-selected="false">
+        <div class="ad-dot-fill"></div>
+      </button>
+    </div>
+
+    <span class="ad-counter" id="adCounter" aria-live="polite">1 / 3</span>
+
+    <button class="ad-arrow" id="adNext" aria-label="Next slide">
+      <svg viewBox="0 0 24 24" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    </button>
+
+  </div>
+
+</div>
+<!-- ══ END AD CAROUSEL ══ -->
+
+
+<section class="offwhite" id="coverage">
+  <span class="section-tag reveal">WHAT WE COVER</span>
+  <h2 class="section-title reveal">EVERY<br>RISK. ONE<br>POLICY.</h2>
+  <p class="section-body reveal">From excavation to finishing touches, Citra Damai wraps your entire project in airtight protection — so your crew, equipment, and reputation stay secure.</p>
+
+  <div class="cards">
+
+    <!-- CARD 1: BOND INSURANCE -->
+    <div class="card reveal">
+      <div class="card-bg" style="background-image: url('img_construction/bondimage.jpg');"></div>
+      <div class="card-overlay"></div>
+      <div class="card-content">
+        <div class="card-icon">
+          <svg viewBox="0 0 48 48" fill="none">
+            <rect x="6" y="20" width="36" height="22" rx="1" stroke="rgba(255,255,255,0.8)" stroke-width="2.5"/>
+            <path d="M14 20V14a10 10 0 0 1 20 0v6" stroke="rgba(255,255,255,0.8)" stroke-width="2.5" stroke-linecap="round"/>
+            <circle cx="24" cy="30" r="3" fill="#DE1414"/>
+            <line x1="24" y1="33" x2="24" y2="38" stroke="rgba(255,255,255,0.8)" stroke-width="2.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="card-title">BOND INSURANCE</div>
+        <div class="card-desc">Guarantees that contractors will complete projects according to the agreed contract terms.</div>
+      </div>
+    </div>
+
+    <!-- CARD 2: PUBLIC LIABILITY -->
+    <div class="card reveal">
+      <div class="card-bg" style="background-image: url('img_construction/liability.jpg');"></div>
+      <div class="card-overlay"></div>
+      <div class="card-content">
+        <div class="card-icon">
+          <svg viewBox="0 0 48 48" fill="none">
+            <path d="M8 40L24 8l16 32H8z" stroke="rgba(255,255,255,0.8)" stroke-width="2.5" stroke-linejoin="round"/>
+            <line x1="24" y1="20" x2="24" y2="30" stroke="rgba(255,255,255,0.8)" stroke-width="2.5" stroke-linecap="round"/>
+            <circle cx="24" cy="34" r="1.5" fill="#DE1414"/>
+          </svg>
+        </div>
+        <div class="card-title">PUBLIC LIABILITY</div>
+        <div class="card-desc">Protection against third-party bodily injury and property damage claims arising from construction activities.</div>
+      </div>
+    </div>
+
+    <!-- CARD 3: INSTALLATION ALL RISK -->
+    <div class="card reveal">
+      <div class="card-bg" style="background-image: url('img_construction/iarimage.jpg');"></div>
+      <div class="card-overlay"></div>
+      <div class="card-content">
+        <div class="card-icon">
+          <svg viewBox="0 0 48 48" fill="none">
+            <rect x="10" y="10" width="28" height="28" rx="2" stroke="rgba(255,255,255,0.8)" stroke-width="2.5"/>
+            <path d="M18 24h12M24 18v12" stroke="#DE1414" stroke-width="2.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="card-title">INSTALLATION ALL RISK (IAR)</div>
+        <div class="card-desc">Full coverage for owned and hired-in machinery, tools, and plant equipment on and off site.</div>
+      </div>
+    </div>
+
+    <!-- CARD 4: CONTRACTOR'S ALL RISK -->
+    <div class="card reveal">
+      <div class="card-bg" style="background-image: url('img_construction/car.jpg');"></div>
+      <div class="card-overlay"></div>
+      <div class="card-content">
+        <div class="card-icon">
+          <svg viewBox="0 0 48 48" fill="none">
+            <circle cx="24" cy="24" r="16" stroke="rgba(255,255,255,0.8)" stroke-width="2.5"/>
+            <path d="M24 14v10l6 6" stroke="#DE1414" stroke-width="2.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="card-title">CONTRACTOR'S ALL RISK (CAR)</div>
+        <div class="card-desc">Provides protection for construction projects against damage, accidents, and unexpected losses.</div>
+      </div>
+    </div>
+
+    <!-- CARD 5: WORKERS' COMPENSATION -->
+    <div class="card reveal">
+      <div class="card-bg" style="background-image: url('img_construction/workercomp.jpg');"></div>
+      <div class="card-overlay"></div>
+      <div class="card-content">
+        <div class="card-icon">
+          <svg viewBox="0 0 48 48" fill="none">
+            <path d="M12 36L6 42M36 12l6-6M20 28L8 40M28 20l12-12" stroke="rgba(255,255,255,0.8)" stroke-width="2.5" stroke-linecap="round"/>
+            <circle cx="24" cy="24" r="8" stroke="#DE1414" stroke-width="2.5"/>
+          </svg>
+        </div>
+        <div class="card-title">WORKERS' COMPENSATION</div>
+        <div class="card-desc">Statutory and common law workers' compensation for all on-site personnel and subcontractors.</div>
+      </div>
+    </div>
+
+    <!-- CARD 6: PROFESSIONAL INDEMNITY -->
+    <div class="card reveal">
+      <div class="card-bg" style="background-image: url('img_construction/indemnity.jpg');"></div>
+      <div class="card-overlay"></div>
+      <div class="card-content">
+        <div class="card-icon">
+          <svg viewBox="0 0 48 48" fill="none">
+            <path d="M6 42l10-10 8 4 18-24" stroke="rgba(255,255,255,0.8)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="36" cy="12" r="4" stroke="#DE1414" stroke-width="2.5"/>
+          </svg>
+        </div>
+        <div class="card-title">PROFESSIONAL INDEMNITY</div>
+        <div class="card-desc">Coverage for design errors, omissions, and professional negligence claims against your firm.</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section class="navy scene-section" id="about">
+  <div class="building-canvas-wrap reveal" id="buildingWrap"><canvas id="building" width="560" height="560"></canvas><div class="pump-ring"></div></div>
+  <div class="scene-text">
+    <span class="section-tag reveal">BUILT FOR BUILDERS</span>
+    <h2 class="section-title reveal">RISK<br>ASSESS&shy;MENT IN<br>REAL TIME</h2>
+    <p class="section-body reveal" style="margin-bottom:28px;">Our underwriters speak your language. Whether it's a residential development, civil infrastructure, or commercial high-rise — we tailor coverage to your actual exposure.</p>
+    <a href="#quote" class="btn-primary reveal" style="display:inline-block;">START YOUR QUOTE</a>
+  </div>
+</section>
+
+<section class="light" id="how-it-works">
+  <span class="section-tag reveal">HOW IT WORKS</span>
+  <h2 class="section-title reveal">THREE<br>STEPS TO<br>COVER.</h2>
+  <div class="process">
+    <div class="step reveal">
+      <div class="step-hold-bar"></div>
+      <div class="step-num">01</div>
+      <div class="step-content">
+        <div class="step-title">TELL US ABOUT YOUR PROJECT</div>
+        <div class="step-desc">Submit your project details online in under 5 minutes. Contract value, duration, project type — that's all we need to start.</div>
+      </div>
+    </div>
+    <div class="step reveal">
+      <div class="step-hold-bar"></div>
+      <div class="step-num">02</div>
+      <div class="step-content">
+        <div class="step-title">RECEIVE A TAILORED QUOTE</div>
+        <div class="step-desc">Our team reviews your submission and returns a competitive, bespoke quote within one business day.</div>
+      </div>
+    </div>
+    <div class="step reveal">
+      <div class="step-hold-bar"></div>
+      <div class="step-num">03</div>
+      <div class="step-content">
+        <div class="step-title">GET COVERED INSTANTLY</div>
+        <div class="step-desc">Accept online, receive your certificate of currency immediately, and start your project with confidence.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="testimonial-wrap">
+  <p class="testimonial-text">"Work on your project stress free. Let us be your SHIELD."</p>
+  <div class="testimonial-author">CITRA DAMAI AUTO - 31 YEARS OF EXPERIENCES</div>
+</div>
+
+<section class="cta-section" id="quote">
+  <div class="cta-bg"></div>
+  <div class="cta-overlay"></div>
+  <div class="cta-inner">
+    <span class="section-tag reveal" style="display:block;color:var(--red);">GET STARTED TODAY</span>
+    <h2 class="section-title reveal">YOUR PROJECT<br>DESERVES<br>BETTER COVER.</h2>
+    <p class="section-body reveal">Fill in a quick form and a specialist will contact you within 24 hours with a tailored construction insurance solution.</p>
+    <div class="reveal" style="display:flex;flex-direction:column;gap:14px;max-width:400px;">
+      <input class="form-input" id="company" type="text" placeholder="Company name">
+      <input class="form-input" id="email" type="email" placeholder="Email address">
+      <input class="form-input" id="phone" type="tel" placeholder="Phone number">
+      <select class="form-input" id="project" style="appearance:none;cursor:pointer;">
+        <option value="" disabled selected>Project type</option>
+        <option>Residential</option>
+        <option>Commercial</option>
+        <option>Civil / Infrastructure</option>
+        <option>Industrial</option>
+        <option>Mixed Use</option>
+      </select>
+      <button class="btn-primary" id="btn-whatsapp" style="width:100%;padding:18px;font-size:13px;letter-spacing:2px;cursor:pointer;">
+        REQUEST A QUOTE →
+      </button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-top">
+    <div class="footer-logo">
+      <a href="https://citradamai.com/" class="nav-logo">
+        <img src="img_construction/companylogo2.png" alt="Citra Damai" style="width: 200px; height: 150px;">
+      </a>
+    </div>
+    <div style="display:flex;gap:70px;flex-wrap:wrap;">
+      <div class="footer-links">
+        <a href="#coverage">Coverage</a>
+        <a href="#how-it-works">How It Works</a>
+        <a href="#about">About Us</a>
+        <a href="#quote">Contact</a>
+      </div>
+      <div class="footer-links">
+        <a href="https://citradamai.com/privacy-notice">Privacy Policy</a>
+        <a href="https://citradamai.com/term">Terms of Use</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2026 CITRA DAMAI AUTO SDN BHD. ALL RIGHTS RESERVED.</div>
+  </div>
+</footer>
+
+<script>
+/* ══════════════════════════════════════════
+   AD CAROUSEL LOGIC
+   • Auto-advances every 5 s
+   • Pauses on hover / focus / touch
+   • Prev / Next arrows
+   • Dot indicators with animated fill
+   • Keyboard accessible (arrow keys)
+   • Touch / swipe support
+════════════════════════════════════════════ */
+(function () {
+  const TOTAL      = 3;
+  const INTERVAL   = 5000;   // ms between auto-advances
+  const track      = document.getElementById('adTrack');
+  const dots       = document.querySelectorAll('.ad-dot');
+  const counter    = document.getElementById('adCounter');
+  const prevBtn    = document.getElementById('adPrev');
+  const nextBtn    = document.getElementById('adNext');
+  const viewport   = document.getElementById('adViewport');
+
+  let current      = 0;
+  let timer        = null;
+  let fillRaf      = null;
+  let fillStart    = null;
+  let paused       = false;
+
+  /* ── Go to slide ── */
+  function goTo(index, resetTimer = true) {
+    // Clamp / wrap
+    index = ((index % TOTAL) + TOTAL) % TOTAL;
+
+    // Move track
+    track.style.transform = `translateX(-${index * (100 / TOTAL)}%)`;
+
+    // Update dots
+    dots.forEach((dot, i) => {
+      const fill = dot.querySelector('.ad-dot-fill');
+      dot.classList.toggle('is-active', i === index);
+      dot.setAttribute('aria-selected', i === index ? 'true' : 'false');
+      // Reset all fills
+      fill.style.width = i < index ? '100%' : '0%';
+    });
+
+    // Update counter
+    counter.textContent = `${index + 1} / ${TOTAL}`;
+
+    current = index;
+
+    if (resetTimer) {
+      startTimer();
+    }
+  }
+
+  /* ── Animated fill on active dot ── */
+  function animateFill() {
+    cancelAnimationFrame(fillRaf);
+    fillStart = null;
+    const activeDot  = dots[current];
+    const activeFill = activeDot.querySelector('.ad-dot-fill');
+
+    function step(ts) {
+      if (!fillStart) fillStart = ts;
+      const elapsed  = ts - fillStart;
+      const pct      = Math.min((elapsed / INTERVAL) * 100, 100);
+      activeFill.style.width = pct + '%';
+      if (pct < 100) {
+        fillRaf = requestAnimationFrame(step);
+      }
+    }
+    fillRaf = requestAnimationFrame(step);
+  }
+
+  /* ── Auto-advance timer ── */
+  function startTimer() {
+    clearTimeout(timer);
+    cancelAnimationFrame(fillRaf);
+    if (paused) return;
+    animateFill();
+    timer = setTimeout(() => {
+      goTo(current + 1);
+    }, INTERVAL);
+  }
+
+  /* ── Pause / Resume ── */
+  function pause() {
+    paused = true;
+    clearTimeout(timer);
+    cancelAnimationFrame(fillRaf);
+    // Freeze the current fill width visually
+  }
+  function resume() {
+    paused = false;
+    // Restart from beginning of interval for simplicity
+    dots[current].querySelector('.ad-dot-fill').style.width = '0%';
+    startTimer();
+  }
+
+  /* ── Controls ── */
+  prevBtn.addEventListener('click', () => goTo(current - 1));
+  nextBtn.addEventListener('click', () => goTo(current + 1));
+
+  dots.forEach(dot => {
+    dot.addEventListener('click', () => goTo(parseInt(dot.dataset.index)));
+  });
+
+  /* ── Keyboard navigation ── */
+  viewport.setAttribute('tabindex', '0');
+  viewport.addEventListener('keydown', e => {
+    if (e.key === 'ArrowLeft')  { goTo(current - 1); }
+    if (e.key === 'ArrowRight') { goTo(current + 1); }
+  });
+
+  /* ── Pause on hover (desktop) ── */
+  const section = viewport.closest('.ad-carousel-section');
+  section.addEventListener('mouseenter', pause);
+  section.addEventListener('mouseleave', resume);
+  section.addEventListener('focusin',    pause);
+  section.addEventListener('focusout',   resume);
+
+  /* ── Touch / swipe support ── */
+  let touchStartX = null;
+  viewport.addEventListener('touchstart', e => {
+    touchStartX = e.touches[0].clientX;
+    pause();
+  }, { passive: true });
+  viewport.addEventListener('touchend', e => {
+    if (touchStartX === null) return;
+    const delta = e.changedTouches[0].clientX - touchStartX;
+    touchStartX = null;
+    if (Math.abs(delta) > 40) {
+      goTo(delta < 0 ? current + 1 : current - 1);
+    } else {
+      resume();
+    }
+  }, { passive: true });
+
+  /* ── Init ── */
+  goTo(0);
+})();
+
+/* ────────────────────────────────────────── */
+
+// Direct Whatsapp
+document.getElementById('btn-whatsapp').addEventListener('click', function () {
+    const company = document.getElementById('company').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const phone = document.getElementById('phone').value.trim();
+    const project = document.getElementById('project').value;
+
+    if (!company || !email || !phone || !project) {
+      alert('Please fill in all fields before submitting.');
+      return;
+    }
+
+    const message = 
+      `👋🏻Hi, saya nk request quota insuran project dengan Citra Damai.%0A%0A` +
+      `*Company:* ${company}%0A` +
+      `*Email:* ${email}%0A` +
+      `*Phone:* ${phone}%0A` +
+      `*Project Type:* ${project}`;
+
+    window.open(`https://wa.me/60193541712?text=${message}`, '_blank');
+  });
+  
+history.scrollRestoration= 'manual';
+const reveals = document.querySelectorAll('.reveal');
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('visible'); io.unobserve(e.target); }});
+}, { threshold: 0.12 });
+reveals.forEach(el => io.observe(el));
+
+/* ── Smooth scroll with custom easing ── */
+function easeInOutQuart(t) {
+  return t < 0.5 ? 8*t*t*t*t : 1 - Math.pow(-2*t+2,4)/2;
+}
+function smoothScrollTo(targetY, duration) {
+  const startY = window.scrollY;
+  const dist   = targetY - startY;
+  let start    = null;
+  function step(ts) {
+    if (!start) start = ts;
+    const elapsed  = ts - start;
+    const progress = Math.min(elapsed / duration, 1);
+    window.scrollTo(0, startY + dist * easeInOutQuart(progress));
+    if (progress < 1) requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+}
+
+document.querySelectorAll('a[href^="#"]').forEach(link => {
+  link.addEventListener('click', e => {
+    const target = document.querySelector(link.getAttribute('href'));
+    if (!target) return;
+    e.preventDefault();
+    const navH = document.querySelector('nav').offsetHeight;
+    const top  = target.getBoundingClientRect().top + window.scrollY - navH;
+    smoothScrollTo(top, 900);
+  });
+});
+
+/* ── Pill + active link on scroll ── */
+const navLinks = document.querySelectorAll('.nav-link');
+const pill     = document.getElementById('navPill');
+const navLinksWrap = document.getElementById('navLinks');
+
+function movePillTo(link) {
+  const wrapRect = navLinksWrap.getBoundingClientRect();
+  const linkRect = link.getBoundingClientRect();
+  pill.style.opacity = '1';
+  pill.style.left    = (linkRect.left - wrapRect.left) + 'px';
+  pill.style.width   = linkRect.width + 'px';
+}
+
+navLinks.forEach(link => {
+  link.addEventListener('mouseenter', () => movePillTo(link));
+});
+navLinksWrap.addEventListener('mouseleave', () => {
+  const active = navLinksWrap.querySelector('.nav-link.active');
+  if (active) { movePillTo(active); }
+  else { pill.style.opacity = '0'; }
+});
+
+const sections = document.querySelectorAll('section[id], div[id]');
+const navH = () => document.querySelector('nav').offsetHeight;
+
+window.addEventListener('scroll', () => {
+  let current = '';
+  sections.forEach(sec => {
+    if (window.scrollY >= sec.offsetTop - navH() - 40) current = sec.id;
+  });
+  navLinks.forEach(link => {
+    const isActive = link.getAttribute('href') === '#' + current;
+    link.classList.toggle('active', isActive);
+  });
+  const activeLink = navLinksWrap.querySelector('.nav-link.active');
+  if (activeLink && !navLinksWrap.matches(':hover')) movePillTo(activeLink);
+  if (!activeLink) pill.style.opacity = '0';
+}, { passive: true });
+
+/* ── BACK TO TOP ── */
+(function(){
+  const btn    = document.getElementById('backToTop');
+  const circle = document.getElementById('progressCircle');
+  const r      = 24;
+  const circ   = 2 * Math.PI * r;
+  circle.style.strokeDasharray  = circ;
+  circle.style.strokeDashoffset = circ;
+
+  window.addEventListener('scroll', () => {
+    const scrolled = window.scrollY;
+    const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = maxScroll > 0 ? scrolled / maxScroll : 0;
+    btn.classList.toggle('visible', scrolled > 300);
+    circle.style.strokeDashoffset = circ - pct * circ;
+  }, { passive: true });
+
+  btn.addEventListener('click', () => smoothScrollTo(0, 800));
+})();
+
+/* ── STEP PRESS-HOLD (mobile) ── */
+(function(){
+  const HOLD_MS = 550;
+  document.querySelectorAll('.step').forEach(step => {
+    const bar = step.querySelector('.step-hold-bar');
+    let timer = null, raf = null, startTime = null;
+
+    function startHold(e) {
+      if(e.type === 'mousedown') return;
+      startTime = performance.now();
+      bar.style.transition = 'none';
+      bar.style.width = '0%';
+
+      function animBar(now) {
+        const elapsed = now - startTime;
+        const pct = Math.min(elapsed / HOLD_MS * 100, 100);
+        bar.style.width = pct + '%';
+        if(pct < 100) raf = requestAnimationFrame(animBar);
+      }
+      raf = requestAnimationFrame(animBar);
+
+      timer = setTimeout(() => {
+        step.classList.add('held');
+      }, HOLD_MS);
+    }
+
+    function endHold() {
+      clearTimeout(timer);
+      cancelAnimationFrame(raf);
+      step.classList.remove('held');
+      bar.style.transition = 'width 0.25s ease';
+      bar.style.width = '0%';
+      startTime = null;
+    }
+
+    step.addEventListener('touchstart',  startHold, { passive: true });
+    step.addEventListener('touchend',    endHold);
+    step.addEventListener('touchcancel', endHold);
+  });
+})();
+
+(function(){
+  const canvas = document.getElementById('scene');
+  const ctx = canvas.getContext('2d');
+  const W = canvas.width, H = canvas.height;
+  function draw(t) {
+    ctx.clearRect(0,0,W,H);
+    const sky = ctx.createLinearGradient(0,0,0,H);
+    sky.addColorStop(0,'#143052'); sky.addColorStop(1,'#112236');
+    ctx.fillStyle = sky; ctx.fillRect(0,0,W,H);
+    ctx.strokeStyle = 'rgba(233,69,96,0.07)'; ctx.lineWidth = 1;
+    for(let x=0;x<=W;x+=40){ ctx.beginPath(); ctx.moveTo(x,H*0.6); ctx.lineTo(x+30,H); ctx.stroke(); }
+    for(let gx=0;gx<=W;gx+=40){ ctx.beginPath(); ctx.moveTo(0,H*0.6+gx*0.3); ctx.lineTo(W,H*0.6+gx*0.3); ctx.stroke(); }
+    function box(x,y,w,h,col,shade){
+      ctx.fillStyle=col; ctx.fillRect(x,y,w,h);
+      ctx.fillStyle=shade; ctx.beginPath(); ctx.moveTo(x+w,y); ctx.lineTo(x+w+16,y-8); ctx.lineTo(x+w+16,y+h-8); ctx.lineTo(x+w,y+h); ctx.fill();
+      ctx.fillStyle='rgba(255,255,255,0.04)'; ctx.beginPath(); ctx.moveTo(x,y); ctx.lineTo(x+w,y); ctx.lineTo(x+w+16,y-8); ctx.lineTo(x+16,y-8); ctx.fill();
+    }
+    box(60,H*0.28,80,H*0.42,'#1a3050','rgba(8,18,30,0.9)');
+    box(200,H*0.38,60,H*0.32,'#16293e','rgba(8,18,30,0.9)');
+    box(550,H*0.32,100,H*0.38,'#1a3050','rgba(8,18,30,0.9)');
+    box(480,H*0.45,55,H*0.25,'#16293e','rgba(8,18,30,0.9)');
+    const bx=270,bw=160,floors=4,floorH=40;
+    for(let f=0;f<floors;f++){
+      const fy=H*0.62-f*floorH;
+      box(bx,fy-floorH,bw,floorH,f%2===0?'#1e3550':'#19304a','rgba(8,18,30,0.8)');
+      for(let wx=0;wx<3;wx++){
+        ctx.fillStyle=Math.sin(t*0.7+f+wx*1.3)>0.2?'rgba(233,69,96,0.6)':'rgba(255,255,255,0.04)';
+        ctx.fillRect(bx+18+wx*44,fy-floorH+12,26,20);
+      }
+    }
+    ctx.strokeStyle='rgba(255,255,255,0.1)'; ctx.lineWidth=1.5;
+    for(let sf=0;sf<5;sf++){
+      const sy=H*0.62-sf*floorH;
+      ctx.beginPath(); ctx.moveTo(bx-6,sy); ctx.lineTo(bx+bw+6,sy); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(bx-6,sy); ctx.lineTo(bx-6,sy-floorH); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(bx+bw+6,sy); ctx.lineTo(bx+bw+6,sy-floorH); ctx.stroke();
+    }
+    const craneX=bx+bw+60,craneBase=H*0.62,craneTop=H*0.08;
+    ctx.strokeStyle='#DE1414'; ctx.lineWidth=3;
+    ctx.beginPath(); ctx.moveTo(craneX,craneBase); ctx.lineTo(craneX,craneTop); ctx.stroke();
+    ctx.lineWidth=1; ctx.strokeStyle='rgba(233,69,96,0.35)';
+    for(let c=0;c<7;c++){
+      const cy=craneBase-c*((craneBase-craneTop)/7),cy2=craneBase-(c+1)*((craneBase-craneTop)/7);
+      ctx.beginPath(); ctx.moveTo(craneX-10,cy); ctx.lineTo(craneX+10,cy2); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(craneX+10,cy); ctx.lineTo(craneX-10,cy2); ctx.stroke();
+    }
+    const jibAngle=Math.sin(t*0.3)*0.18,jibLen=140;
+    const jibEndX=craneX+Math.cos(-Math.PI/2+jibAngle+0.2)*jibLen,jibEndY=craneTop+Math.sin(-Math.PI/2+jibAngle+0.2)*jibLen;
+    ctx.strokeStyle='#DE1414'; ctx.lineWidth=3;
+    ctx.beginPath(); ctx.moveTo(craneX,craneTop); ctx.lineTo(jibEndX,jibEndY); ctx.stroke();
+    const cjEndX=craneX-Math.cos(-Math.PI/2+jibAngle+0.2)*60,cjEndY=craneTop-Math.sin(-Math.PI/2+jibAngle+0.2)*60;
+    ctx.lineWidth=2; ctx.strokeStyle='rgba(233,69,96,0.4)';
+    ctx.beginPath(); ctx.moveTo(craneX,craneTop); ctx.lineTo(cjEndX,cjEndY); ctx.stroke();
+    const ropeLen=40+Math.sin(t*0.4)*20;
+    ctx.strokeStyle='rgba(233,69,96,0.4)'; ctx.lineWidth=1;
+    ctx.beginPath(); ctx.moveTo(jibEndX,jibEndY); ctx.lineTo(jibEndX,jibEndY+ropeLen); ctx.stroke();
+    ctx.fillStyle='rgba(233,69,96,0.85)'; ctx.fillRect(jibEndX-10,jibEndY+ropeLen,20,14);
+    ctx.fillStyle='#143052'; ctx.fillRect(0,H*0.62,W,H*0.38);
+    ctx.strokeStyle='rgba(233,69,96,0.1)'; ctx.lineWidth=1;
+    ctx.beginPath(); ctx.moveTo(0,H*0.62); ctx.lineTo(W,H*0.62); ctx.stroke();
+    [[bx+20,H*0.62-4],[bx+60,H*0.62-4],[bx+bw+20,H*0.62-4]].forEach(([wx,wy])=>{
+      ctx.fillStyle='rgba(233,69,96,0.7)'; ctx.beginPath(); ctx.arc(wx,wy,4,0,Math.PI*2); ctx.fill();
+    });
+    const glow=ctx.createRadialGradient(craneX,craneTop,0,craneX,craneTop,80);
+    glow.addColorStop(0,'rgba(233,69,96,0.12)'); glow.addColorStop(1,'transparent');
+    ctx.fillStyle=glow; ctx.fillRect(craneX-80,craneTop-80,160,160);
+    requestAnimationFrame(()=>draw(t+0.016));
+  }
+  draw(0);
+})();
+
+(function(){
+  const canvas = document.getElementById('building');
+  const wrap   = document.getElementById('buildingWrap');
+  const ctx    = canvas.getContext('2d');
+  const W = canvas.width, H = canvas.height;
+  const cx = W/2, cy = H/2;
+
+  // ── Rotation state — two axes ──
+  let rotY   =  0.4;   // horizontal spin (yaw)
+  let tilt   =  0.26;  // vertical tilt — Math.PI/6 ≈ isometric default
+  const TILT_MIN = -0.05;  // how far up you can tilt (nearly top-down)
+  const TILT_MAX =  0.72;  // how far down (nearly side-on)
+
+  // ── Drag tracking ──
+  let isDragging = false;
+  let lastX = 0, lastY = 0;
+  let velX  = 0, velY  = 0;
+  let lastDX = 0, lastDY = 0;
+  const SENS    = 0.008;
+  const FRICTION = 0.91;
+
+  // ── Hint ──
+  let hintAlpha  = 1;
+  let hintFading = false;
+
+  wrap.style.cursor = 'grab';
+
+  // ── Projection: full free-angle isometric ──
+  // rotY = yaw around vertical axis, tilt = pitch (elevation angle)
+  function project(x, y, z) {
+    // Rotate around Y axis (yaw)
+    const rx = x * Math.cos(rotY) - z * Math.sin(rotY);
+    const rz = x * Math.sin(rotY) + z * Math.cos(rotY);
+    // Tilt: project onto screen with variable pitch
+    const cosT = Math.cos(tilt), sinT = Math.sin(tilt);
+    const scale = 58;
+    return {
+      px: cx + (rx - rz) * Math.cos(Math.PI / 6) * scale,
+      py: cy + (rx + rz) * sinT * scale - y * cosT * scale
+    };
+  }
+
+  function drawBox(x, z, w, d, h, fL, fR, fT, alpha = 1) {
+    const c = [
+      project(x,   0, z),   project(x+w, 0, z),   project(x+w, 0, z+d), project(x,   0, z+d),
+      project(x,   h, z),   project(x+w, h, z),   project(x+w, h, z+d), project(x,   h, z+d)
+    ];
+    ctx.globalAlpha = alpha;
+
+    // Left face
+    ctx.fillStyle = fL;
+    ctx.beginPath(); ctx.moveTo(c[0].px,c[0].py); ctx.lineTo(c[1].px,c[1].py);
+    ctx.lineTo(c[5].px,c[5].py); ctx.lineTo(c[4].px,c[4].py); ctx.closePath(); ctx.fill();
+
+    // Right face
+    ctx.fillStyle = fR;
+    ctx.beginPath(); ctx.moveTo(c[1].px,c[1].py); ctx.lineTo(c[2].px,c[2].py);
+    ctx.lineTo(c[6].px,c[6].py); ctx.lineTo(c[5].px,c[5].py); ctx.closePath(); ctx.fill();
+
+    // Top face
+    ctx.fillStyle = fT;
+    ctx.beginPath(); ctx.moveTo(c[4].px,c[4].py); ctx.lineTo(c[5].px,c[5].py);
+    ctx.lineTo(c[6].px,c[6].py); ctx.lineTo(c[7].px,c[7].py); ctx.closePath(); ctx.fill();
+
+    ctx.globalAlpha = 1;
+  }
+
+  function drawBuilding(t) {
+    // Ground plate
+    drawBox(-2.2, -2.2, 4.4, 4.4, 0.06,
+      'rgba(233,69,96,0.10)', 'rgba(233,69,96,0.06)', 'rgba(233,69,96,0.09)');
+
+    // Main tower
+    drawBox(-1, -1, 2, 2, 3, '#1e3a5a', '#152a42', 'rgba(233,69,96,0.18)');
+
+    // Animated windows
+    for (let fl = 0; fl < 3; fl++) {
+      for (let side = 0; side < 2; side++) {
+        // project window position directly
+        const wx = -1 + side * 2.01, wz = 0;
+        const wy = fl * 0.8 + 0.3;
+        const p  = project(wx, wy, wz);
+        const lit = Math.sin(t * 0.9 + fl * 1.1 + side * 2.3) > 0.1;
+        ctx.globalAlpha = 1;
+        ctx.fillStyle = lit ? 'rgba(233,69,96,0.55)' : 'rgba(255,255,255,0.04)';
+        ctx.beginPath(); ctx.arc(p.px, p.py, 5, 0, Math.PI * 2); ctx.fill();
+      }
+    }
+
+    // Side annex buildings
+    drawBox( 1.2, -1,   1.5, 1.5, 1.8, '#182e48', '#102035', 'rgba(233,69,96,0.10)');
+    drawBox(-2.7, -0.5, 1.2, 1.2, 1.2, '#1a3050', '#112236', 'rgba(233,69,96,0.08)');
+
+    // Crane mast
+    const cp   = project(0.2, 3,   0.2);
+    const ctop = project(0.2, 4.5, 0.2);
+    ctx.globalAlpha = 1;
+    ctx.strokeStyle = '#DE1414'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(cp.px, cp.py); ctx.lineTo(ctop.px, ctop.py); ctx.stroke();
+
+    // Crane jib with idle sway
+    const jib = project(
+      0.2 + Math.cos(t * 0.4) * 0.8,
+      4.5,
+      0.2 + Math.sin(t * 0.4) * 0.8
+    );
+    ctx.strokeStyle = 'rgba(233,69,96,0.5)'; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(ctop.px, ctop.py); ctx.lineTo(jib.px, jib.py); ctx.stroke();
+
+    // Hanging load
+    const ropeLen = 28 + Math.sin(t * 0.55) * 8;
+    ctx.strokeStyle = 'rgba(233,69,96,0.35)'; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(jib.px, jib.py); ctx.lineTo(jib.px, jib.py + ropeLen); ctx.stroke();
+    ctx.fillStyle = 'rgba(233,69,96,0.8)';
+    ctx.fillRect(jib.px - 8, jib.py + ropeLen, 16, 10);
+  }
+
+  // ── Pointer helpers (works for both mouse & touch) ──
+  function onDragStart(x, y) {
+    isDragging = true;
+    lastX = x; lastY = y;
+    lastDX = 0; lastDY = 0;
+    velX = 0;   velY = 0;
+    wrap.style.cursor = 'grabbing';
+    if (hintAlpha > 0) hintFading = true;
+  }
+  function onDragMove(x, y) {
+    if (!isDragging) return;
+    lastDX = x - lastX;
+    lastDY = y - lastY;
+    rotY  += lastDX * SENS;
+    tilt   = Math.max(TILT_MIN, Math.min(TILT_MAX, tilt + lastDY * SENS));
+    lastX  = x;
+    lastY  = y;
+  }
+  function onDragEnd() {
+    if (!isDragging) return;
+    isDragging = false;
+    velX = lastDX * SENS;
+    velY = lastDY * SENS;
+    wrap.style.cursor = 'grab';
+  }
+
+  // ── Mouse events — attach to wrap so entire element responds ──
+  wrap.addEventListener('mousedown', e => { onDragStart(e.clientX, e.clientY); e.preventDefault(); });
+  window.addEventListener('mousemove', e => { onDragMove(e.clientX, e.clientY); });
+  window.addEventListener('mouseup',   () => { onDragEnd(); });
+
+  // ── Touch events ──
+  wrap.addEventListener('touchstart', e => {
+    onDragStart(e.touches[0].clientX, e.touches[0].clientY);
+  }, { passive: true });
+  wrap.addEventListener('touchmove', e => {
+    onDragMove(e.touches[0].clientX, e.touches[0].clientY);
+  }, { passive: true });
+  wrap.addEventListener('touchend',   () => { onDragEnd(); });
+  wrap.addEventListener('touchcancel',() => { onDragEnd(); });
+
+  // ── Render loop ──
+  let t = 0;
+  function drawIso() {
+    t += 0.016;
+
+    // Inertia
+    if (!isDragging) {
+      rotY  += velX;
+      const newTilt = tilt + velY;
+      tilt   = Math.max(TILT_MIN, Math.min(TILT_MAX, newTilt));
+      velX  *= FRICTION;
+      velY  *= FRICTION;
+      if (Math.abs(velX) < 0.0001) velX = 0;
+      if (Math.abs(velY) < 0.0001) velY = 0;
+    }
+
+    ctx.clearRect(0, 0, W, H);
+
+    // Ambient glow — brighter when flinging
+    const speed   = Math.hypot(velX, velY);
+    const glowAmt = 0.06 + Math.min(speed * 10, 0.25);
+    const gl = ctx.createRadialGradient(cx, cy, 0, cx, cy, 170);
+    gl.addColorStop(0, `rgba(233,69,96,${glowAmt})`);
+    gl.addColorStop(1, 'transparent');
+    ctx.fillStyle = gl; ctx.fillRect(0, 0, W, H);
+
+    drawBuilding(t);
+
+    // ── Drag hint (cross-arrow) ──
+    if (hintAlpha > 0) {
+      if (hintFading) hintAlpha = Math.max(0, hintAlpha - 0.03);
+      ctx.save();
+
+      const r  = 44;
+      const hx = cx, hy = cy + 36;
+
+      // Draw four arc arrows — N S E W suggesting free rotation
+      const arcs = [
+        { start: Math.PI * 1.25, end: Math.PI * 1.75, tip: Math.PI * 1.75, dx:  6, dy: -3, dx2: -4, dy2: -8 }, // top
+        { start: Math.PI * 0.25, end: Math.PI * 0.75, tip: Math.PI * 0.25, dx: -6, dy: -3, dx2:  4, dy2: -8 }, // bottom
+        { start: Math.PI * 1.75, end: Math.PI * 2.25, tip: Math.PI * 2.25, dx:  3, dy:  6, dx2: -8, dy2:  4 }, // right
+        { start: Math.PI * 0.75, end: Math.PI * 1.25, tip: Math.PI * 0.75, dx:  3, dy: -6, dx2: -8, dy2: -4 }, // left
+      ];
+
+      ctx.strokeStyle = 'rgba(255,255,255,0.85)';
+      ctx.lineWidth   = 2.2;
+      ctx.lineCap     = 'round';
+
+      arcs.forEach(a => {
+        ctx.globalAlpha = hintAlpha * 0.7;
+        ctx.beginPath();
+        ctx.arc(hx, hy, r, a.start, a.end);
+        ctx.stroke();
+        // arrowhead
+        const tx = hx + Math.cos(a.tip) * r;
+        const ty = hy + Math.sin(a.tip) * r;
+        ctx.globalAlpha = hintAlpha * 0.85;
+        ctx.beginPath();
+        ctx.moveTo(tx, ty);
+        ctx.lineTo(tx + a.dx, ty + a.dy);
+        ctx.moveTo(tx, ty);
+        ctx.lineTo(tx + a.dx2, ty + a.dy2);
+        ctx.stroke();
+      });
+
+      // Label
+      ctx.globalAlpha = hintAlpha * 0.55;
+      ctx.fillStyle   = '#ffffff';
+      ctx.font        = 'bold 10px "Space Mono", monospace';
+      ctx.textAlign   = 'center';
+      ctx.fillText('DRAG TO ROTATE', hx, hy + r + 22);
+      ctx.textAlign   = 'left';
+      ctx.restore();
+    }
+
+    requestAnimationFrame(drawIso);
+  }
+  drawIso();
+})();
+</script>
+</body>
+</html>
